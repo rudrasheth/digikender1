@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --core-bg: #030014;
+  --neural-violet: #8b5cf6;
+  --neural-cyan: #06b6d4;
+  --neural-emerald: #10b981;
+  --neural-rose: #f43f5e;
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --energy-glow: rgba(139, 92, 246, 0.3);
+}
+
+@layer base {
+  body {
+    @apply bg-[#f8f9fc] text-slate-900 antialiased;
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Ethereal Backdrop */
+.ethereal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(255, 182, 193, 0.15), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(135, 206, 250, 0.15), transparent 40%),
+    linear-gradient(135deg, #ffffff 0%, #f0f2f5 100%);
+}
+
+/* Prism Glass */
+.prism-node {
+  @apply backdrop-blur-[40px] border border-white/40 bg-white/30;
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.05),
+    inset 0 0 40px rgba(255, 255, 255, 0.8),
+    inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.prism-node::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.4) 50%, 
+    transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.prism-node:hover::before {
+  transform: translateX(100%);
+}
+
+/* Iridescent Border */
+.iridescent-border {
+  position: relative;
+  padding: 1px;
+}
+
+.iridescent-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00, #ff00ff);
+  background-size: 300% 300%;
+  border-radius: inherit;
+  z-index: -1;
+  animation: shine 8s linear infinite;
+  opacity: 0.3;
+}
+
+@keyframes shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* Floating HUD */
+.hud-label-light {
+  @apply font-mono text-[10px] uppercase tracking-[0.4em] font-bold text-slate-400;
+}
+
+.hud-value-light {
+  @apply font-mono text-xs font-bold text-slate-800;
+}
+
+/* Pulse Keyframes */
+@keyframes liquid-pulse {
+  0%, 100% { transform: scale(1) translate(0, 0); }
+  33% { transform: scale(1.05) translate(10px, -10px); }
+  66% { transform: scale(0.95) translate(-10px, 10px); }
+}
+
+.liquid-orb {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,0,255,0.05) 0%, transparent 70%);
+  filter: blur(60px);
+  animation: liquid-pulse 15s infinite ease-in-out;
+  pointer-events: none;
+}
+
+/* Dashboard Grid */
+.ethereal-dashboard {
+  display: grid;
+  grid-template-columns: 100px 1fr 420px;
+  gap: 32px;
+  height: 100vh;
+  padding: 40px;
+  background-color: #f8f9fc;
+}
+
+/* Transitions */
+.reveal-light {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: reveal-key 1.2s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes reveal-key {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scan {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+.animate-scan {
+  animation: scan 4s linear infinite;
+}
+
+@keyframes scan-fast {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-scan-fast {
+  animation: scan-fast 0.6s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+/* Chrome Button */
+.chrome-btn {
+  @apply relative px-12 py-5 rounded-full font-black text-xs tracking-widest transition-all;
+  background: white;
+  color: black;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(0,0,0,0.05);
+}
+
+.chrome-btn:hover {
+  @apply -translate-y-1;
+  background: #000;
+  color: #fff;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* HUD Utilites */
+.coord-grid {
+  background-image: 
+    radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Custom Scrollbar - Minimal Luxe */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.15);
+}
